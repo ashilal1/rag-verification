@@ -1,0 +1,32 @@
+◯ローカル×gemini api
+エンべディング : intfloat/multilingual-e5-small
+文章生成 : gemini-2.5-flash
+
+◯gemini × gemini
+エンべディング：gemini-embedding-001
+文章生成：gemini-2.5-flash
+
+◯ローカル×ローカル
+エンべディング：intfloat/multilingual-e5-small
+文章生成：gemma2:2b
+
+
+1. エンベディング用のモデル
+intfloat/multilingual-e5-small
+役割: タスクの文章をベクトル（数値）に変換するモデル。
+特徴: Hugging Faceのローカルモデル。約130MBと軽量、次元数は「384次元」。
+
+gemini-embedding-001
+役割: Gemini APIの安定版エンベディングモデル。
+特徴: パターン2（フルAPI構成）の比較検証で使用
+
+
+
+2. 文章生成（テキストジェネレーション）用のモデル
+gemini-2.5-flash
+役割: 最終的なユーザーへの返答チャットやレポートを作成するモデル。
+特徴: 高速かつ非常に安価。ローカルで絞り込んだ数件のタスクデータを受け取り、「お疲れ様でした！」などの優しく賢い返答を生成してくれた
+
+gemma2:2b
+役割: フルローカル構成（パターン3）の検証で使用したモデル。
+特徴: Ollama経由で動かした軽量なオープンモデル。少し機械的で冷たい回答になってしまったやつ
